@@ -1,0 +1,20 @@
+version: "2.4"
+services:
+
+    python3x:
+      image: deathwalker66/python3x
+      container_name: DEV.Python3x
+      volumes:
+          - COM:/COM
+          - ./SCP:/SCP
+      ports:
+       - "33522:22"
+      network_mode: catnet
+      env_file: .env
+
+volumes:
+   COM:
+        driver_opts:
+          type: none
+          device: /mnt/Dock/Com
+          o: bind
